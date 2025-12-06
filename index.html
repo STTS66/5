@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Roode - Редактор кода RuPL</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- Верхняя панель меню -->
+        <div class="top-menu">
+            <div class="logo">
+                <h1>Roode</h1>
+                <span class="subtitle">Редактор кода RuPL</span>
+            </div>
+            <div class="menu-buttons">
+                <button id="newFile" class="btn">Новый файл</button>
+                <button id="openFolder" class="btn">Открыть папку</button>
+                <button id="deleteFile" class="btn" style="background-color: #e81123;">Удалить файл</button>
+                <button id="saveFile" class="btn primary">Сохранить</button>
+                <button id="saveAs" class="btn">Сохранить как</button>
+            </div>
+        </div>
+
+        <!-- Основная область -->
+        <div class="main-area">
+            <!-- Боковая панель -->
+            <div class="sidebar">
+                <div class="sidebar-header">
+                    <h3>Файлы проекта</h3>
+                    <button id="refreshFolder" class="refresh-btn" title="Обновить папку">↻</button>
+                </div>
+                <div class="file-explorer" id="fileExplorer">
+                    <div class="empty-folder">
+                        <p>Откройте папку для начала работы</p>
+                        <button id="openFolderSide" class="btn small">Выбрать папку</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Область редактора -->
+            <div class="editor-area">
+                <div class="editor-tabs" id="editorTabs">
+                    <div class="empty-editor">
+                        <div class="welcome-content">
+                            <h2>Добро пожаловать в Roode!</h2>
+                            <p>Создайте новый файл или откройте папку с проектом</p>
+                            <div class="file-type-buttons">
+                                <button class="file-type-btn" data-extension=".prsh">
+                                    <span class="file-icon">📄</span>
+                                    <span>Новый .PRSH файл</span>
+                                </button>
+                                <button class="file-type-btn" data-extension=".prshx">
+                                    <span class="file-icon">📋</span>
+                                    <span>Новый .PRSHX файл</span>
+                                </button>
+                                <button class="file-type-btn" data-extension=".txt">
+                                    <span class="file-icon">📝</span>
+                                    <span>Новый .TXT файл</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="editor-container">
+                    <textarea 
+                        id="codeEditor" 
+                        class="code-editor" 
+                        placeholder="Начните писать код на RuPL здесь..."
+                        spellcheck="false"
+                    ></textarea>
+                    <div class="line-numbers" id="lineNumbers"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Статусная строка -->
+        <div class="status-bar">
+            <div class="status-left">
+                <span id="currentFile">Файл не выбран</span>
+            </div>
+            <div class="status-right">
+                <span id="cursorPosition">Строка 1, Колонка 1</span>
+                <span id="fileType">RuPL</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Скрытый input для выбора папки -->
+    <input type="file" id="folderInput" webkitdirectory directory multiple style="display: none;">
+    <input type="file" id="fileInput" style="display: none;">
+
+    <script src="script.js"></script>
+</body>
+</html>

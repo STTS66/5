@@ -1,0 +1,57 @@
+{
+  "name": "roode-editor",
+  "version": "1.0.0",
+  "description": "Roode - редактор кода для языка программирования RuPL",
+  "main": "index.html",
+  "scripts": {
+    "start": "npx http-server . -p 3000",
+    "build": "echo 'Build completed - static files ready for deployment'",
+    "dev": "npx live-server --port=3000",
+    "deploy": "npm run build"
+  },
+  "keywords": [
+    "editor",
+    "code-editor",
+    "rupl",
+    "russian-programming-language",
+    "ai-firmware",
+    "programming",
+    "web-editor",
+    "syntax-highlighting",
+    "vs-code-like"
+  ],
+  "author": {
+    "name": "Roode Team",
+    "email": "contact@roode-editor.dev",
+    "url": "https://github.com/roode-editor"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/roode-editor/roode-editor.git"
+  },
+  "homepage": "https://roode-editor.github.io/roode-editor",
+  "bugs": {
+    "url": "https://github.com/roode-editor/roode-editor/issues"
+  },
+  "engines": {
+    "node": ">=14.0.0"
+  },
+  "browserslist": [
+    "> 1%",
+    "last 2 versions",
+    "not dead"
+  ],
+  "devDependencies": {
+    "http-server": "^14.1.1",
+    "live-server": "^1.2.2"
+  },
+  "files": [
+    "index.html",
+    "style.css",
+    "script.js",
+    "README.md",
+    "demo_example.prsh",
+    "demo_extension.prshx"
+  ]
+}
